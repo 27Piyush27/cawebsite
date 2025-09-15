@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GMR Associates</title>
+
+  <!-- Responsive -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- Stylesheets -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 4.7 (matches icon names used below) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/assets/owl.carousel.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" />
+
+  <!-- Revolution Slider -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/css/settings.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/css/layers.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/css/navigation.css" rel="stylesheet" />
+
+  <!-- Icon -->
+  <link rel="shortcut icon" href="https://placehold.co/32x32/1a3c6b/ffffff?text=G" type="image/x-icon" />
+
+  <style>
+    /* ====== Base / Reset ====== */
+    @import url('https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800&display=swap');
+    * { margin:0; padding:0; border:0; outline:0; box-sizing:border-box; }
+    html, body { height:100%; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      font-size:16px;
+      color:#292929;
+      line-height:1.8;
+      background:#ffffff;
+    }
+    a { text-decoration:none; cursor:pointer; }
+    a:hover, a:focus { text-decoration:none; outline:none; }
+
+    h1,h2,h3,h4,h5,h6 { font-weight:600; line-height:1.3; margin:0; }
+
+    .auto-container { max-width:1200px; padding:0 15px; margin:0 auto; }
+    .page-wrapper { position:relative; min-width:300px; overflow:hidden; }
+
+    /* ====== Preloader ====== */
+    .preloader{
+      position:fixed; inset:0; z-index:9999;
+      background:#fff url(https://placehold.co/48x48/ffffff/cccccc?text=⌛) no-repeat center;
+    }
+
+    /* ====== Header ====== */
+    .main-header{ position:relative; z-index:999; background:#ffffff; }
+    .main-header .header-top{ padding:8px 0; }
+    .main-header .logo img{ max-width:100%; padding-left:20px; }
+
+    .header-top-infos { font-size:14px; color:#2a3465; margin-top:12px; }
+    .header-top-infos > ul { list-style:none; }
+    .header-top-infos > ul > li { float:left; width:50%; border-right:1px solid #D3D3D3; padding:0 18px; }
+    .header-top-infos > ul > li:last-child { border-right:0; }
+    .header-top-infos li div img { float:left; margin-right:10px; margin-top:5px; }
+    .header-top-infos li div p { margin:0; }
+
+    .header-lower{ background:#2a3465; }
+    .main-menu .navbar-collapse{ padding:0; }
+    .main-menu .navbar-collapse > ul > li{ position:relative; float:left; }
+    .main-menu .navbar-collapse > ul > li > a{
+      display:block; font-size:14px; padding:16px 15px; color:#fff; text-transform:uppercase;
+    }
+    .main-menu .navbar-collapse > ul > li.dropdown > a:after{
+      content:"\f107"; font-family:FontAwesome; position:absolute; right:15px; top:18px; color:#fff;
+    }
+    .main-menu .navbar-collapse > ul > li:hover > a,
+    .main-menu .navbar-collapse > ul > li.current > a{
+      background:#fabb3a; color:#093266;
+    }
+    .main-menu .navbar-collapse > ul > li > ul{
+      position:absolute; width:210px; top:120%; left:0; opacity:0; visibility:hidden;
+      background:#fabb3a; color:#093266; border-radius:0 0 5px 5px;
+    }
+    .main-menu .navbar-collapse > ul > li:hover > ul{ top:100%; opacity:1; visibility:visible; transition:.3s; }
+    .main-menu .navbar-collapse > ul > li > ul > li{ border-bottom:1px solid rgba(255,255,255,.4); }
+    .main-menu .navbar-collapse > ul > li > ul > li:last-child{ border:none; }
+    .main-menu .navbar-collapse > ul > li > ul > li > a{ display:block; padding:9px 15px; color:#093266; }
+    .main-menu .navbar-collapse > ul > li > ul > li > a:hover{ background:rgba(255,255,255,.3); padding-left:20px; }
+
+    .social-outer{ text-align:right; }
+    .social-links a{
+      display:inline-block; width:36px; height:32px; line-height:32px; text-align:center;
+      background:#555B61; color:#fff; margin:9px 2px 0; border-radius:3px; transition:.25s;
+    }
+    .social-links a:hover{ background:#fabb3a; color:#093266; }
+
+    /* ====== Slider ====== */
+    .main-slider{ color:#fff; }
+    .main-slider .grey-title{ padding:10px 20px; background:rgba(42,53,101,.85); }
+    .main-slider .white-title{ padding:10px 20px; background:rgba(250,187,58,.92); color:#2a3465; }
+    .main-slider h2{ font-size:44px; font-weight:800; }
+
+    /* ====== Why Us ====== */
+    .why-us{ padding:50px 0 10px; background:#f0f0f0; }
+    .why-us .title-box{ padding-left:24px; border-left:3px solid #fabb3a; margin-bottom:15px; }
+    .why-us .title-box h3{ font-size:28px; }
+    .why-us .title-box h4{ font-size:18px; color:#093266; }
+    .why-us .text{ font-size:14px; padding-left:24px; }
+
+    .why-us .box .tab-link{
+      display:block; position:relative; padding:16px 20px 16px 90px;
+      border:1px solid #ccc; background:#2a3465; color:#fff;
+    }
+    .why-us .box .tab-link .icon{ position:absolute; left:20px; top:26px; font-size:42px; color:#fabb3a; }
+    .why-us .box .tab-link .arrow{ position:absolute; right:0; bottom:0; width:30px; height:30px; background:#fabb3a; color:#2a3465; text-align:center; line-height:30px; }
+    .why-us .box .tab-link:hover{ background:#093266; border-color:#093266; }
+    .why-us .box .tab-link:hover .icon{ color:#fff; }
+
+    /* ====== Services Grid ====== */
+    .featured-services{ padding:20px 0 20px; background:#fbfbfb; }
+    .column-view .column-box{ margin-bottom:30px; }
+    .column-view .inner-box{ border:1px solid #ddd; transition:.25s; }
+    .column-view .inner-box:hover{ border-color:#fabb3a; }
+    .column-view .image img{ width:100%; display:block; }
+    .column-view .post-content{ padding:15px 20px 20px; }
+    .skew-lines{ position:relative; font-size:18px; padding-left:60px; text-transform:uppercase; font-weight:600; }
+    .skew-lines:before, .skew-lines:after{
+      content:""; position:absolute; top:5px; width:10px; height:20px; transform:skewX(-35deg);
+    }
+    .skew-lines:before{ left:10px; background:#2a3465; }
+    .skew-lines:after{ left:24px; background:#fabb3a; }
+
+    .btn-style-one{ display:inline-block; border:1px solid #ddd; background:#fff; color:#000; padding:6px 15px; font-size:14px; text-transform:uppercase; }
+    .btn-style-one:hover{ background:#fabb3a; border-color:#fabb3a; color:#fff; }
+
+    .overlay-box{
+      position:absolute; inset:0; padding:30px 24px 10px; color:#fff; background:#093266; opacity:0; transition:opacity .3s;
+      overflow:auto;
+    }
+    .inner-box:hover .overlay-box{ opacity:1; }
+    .overlay-box2{ background:#2a3465; opacity:1; }
+
+    /* ====== Contact Strip ====== */
+    .contact-options{ background:#f0f0f0; border-bottom:3px solid #fabb3a; }
+    .contact-options .info-box{ float:right; padding:7px 20px; background:#fabb3a; color:#fff; }
+    .contact-options .info-box li{ display:inline-block; min-width:200px; padding-right:30px; font-size:14px; }
+    .contact-options .info-box li a{ color:#fff; }
+
+    /* ====== Footer ====== */
+    .main-footer{ background:#2a3465; color:#fff; }
+    .main-footer .footer-upper{ padding:40px 0 10px; }
+    .main-footer h3{ font-size:18px; text-transform:uppercase; font-weight:800; margin-bottom:25px; }
+    .main-footer .links li{ margin-bottom:10px; line-height:30px; }
+    .main-footer .links a{ color:#fff; }
+    .main-footer .links a:hover{ color:#fabb3a; }
+    .main-footer .footer-bottom{ background:#1e2748; padding:5px 0; }
+    .main-footer .footer-bottom .copyright{ padding:12px 0; }
+    .main-footer .social-links{ text-align:right; padding-bottom:6px; }
+
+    /* ====== Scroll To Top ====== */
+    .scroll-to-top{
+      position:fixed; right:16px; bottom:16px; width:48px; height:48px; border-radius:50%;
+      background:#fabb3a; color:#fff; display:none; z-index:1000;
+      text-align:center; line-height:48px; font-size:22px;
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 991px) {
+      .header-top-infos > ul > li{ float:none; width:auto; border:0; display:block; padding:4px 0; }
+      .social-outer{ text-align:center; }
+    }
+    @media (max-width: 767px) {
+      .main-header .navbar-toggle{ margin:10px 15px; border:1px solid #fff; }
+      .main-header .navbar-toggle .icon-bar{ background:#fff; }
+      .main-menu .navigation > li { float:none; }
+      .main-menu .navbar-collapse.collapse{ display:none!important; max-height:300px; overflow:auto; }
+      .main-menu .navbar-collapse.in{ display:block!important; }
+      .main-menu .navigation > li > ul{ position:static; display:none; opacity:1; visibility:visible; width:100%; }
+      .main-menu .navbar-collapse > ul > li.dropdown > a:after{ display:none; }
+      .why-us .box .tab-link{ padding-left:20px; }
+      .why-us .box .tab-link .icon{ display:none; }
+      .main-footer .social-links{ text-align:left; padding-top:10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Preloader -->
+    <div class="preloader"></div>
+
+    <!-- Header -->
+    <header class="main-header">
+      <div class="header-top">
+        <div class="auto-container">
+          <div class="row clearfix">
+            <div class="col-md-3 col-sm-12 logo">
+              <a href="#"><img src="https://placehold.co/250x60/ffffff/1a3c6b?text=GMR+Associates" alt="GMR"></a>
+            </div>
+
+            <div class="col-lg-5 col-md-6 col-sm-12 header-top-infos pull-right">
+              <ul class="clearfix">
+                <li>
+                  <div class="clearfix">
+                    <img src="https://placehold.co/40x40/ffffff/fabb3a?text=📞" alt="">
+                    <p><b>Call Us Now</b> <br>(800) 724-4817</p>
+                  </div>
+                </li>
+                <li>
+                  <div class="clearfix">
+                    <a href="#" style="color:#2a3465;">
+                      <img src="https://placehold.co/40x40/ffffff/fabb3a?text=🔑" alt="">
+                    </a>
+                    <a href="#" style="color:#2a3465;"><p><b>PCT Online</b> <br>(Employer)</p></a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div><!-- /row -->
+        </div>
+      </div>
+
+      <!-- Header Lower -->
+      <div class="header-lower">
+        <div class="auto-container">
+          <div class="row clearfix">
+            <!-- Nav -->
+            <nav class="col-md-9 col-sm-12 main-menu">
+              <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+                </button>
+              </div>
+              <div class="navbar-collapse collapse clearfix">
+                <ul class="navigation nav navbar-nav">
+                  <li class="current"><a href="#">Home</a></li>
+                  <li class="dropdown">
+                    <a href="#">About</a>
+                    <ul class="submenu">
+                      <li><a href="#">About Us</a></li>
+                      <li><a href="#">Community Outreach</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#services">Our Services</a></li>
+                  <li class="dropdown">
+                    <a href="#">Tools</a>
+                    <ul class="submenu">
+                      <li><a href="#">PTO/Supp Requests</a></li>
+                      <li><a href="#">Online Forms</a></li>
+                      <li><a href="#">Videos</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#contact">Contact</a></li>
+                  <li class="dropdown">
+                    <a href="#">Online Account</a>
+                    <ul class="submenu">
+                      <li><a href="#" target="_blank">Employee Trust Account</a></li>
+                      <li><a href="#" target="_blank">PCT Online (Employer)</a></li>
+                      <li><a href="#" target="_blank">FSA/HRA Login</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+            <!-- Social -->
+            <div class="col-md-3 col-sm-12 social-outer">
+              <div class="social-links">
+                <!-- FontAwesome 4.7 icons -->
+                <a href="#" class="fa fa-facebook" title="Facebook"></a>
+                <a href="#" class="fa fa-linkedin" title="LinkedIn"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slider -->
+    <section class="main-slider">
+      <div class="tp-banner-container">
+        <div class="tp-banner">
+          <ul>
+            <!-- Slide 1 -->
+            <li data-transition="fade" data-slotamount="1" data-masterspeed="1000" data-saveperformance="off" data-title="GMR Associates">
+              <img src="https://placehold.co/1920x550/e0e0e0/a0a0a0?text=Gears+Background" alt="" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat">
+              <div class="tp-caption lfl tp-resizeme"
+                   data-x="center" data-y="center" data-voffset="-50" data-speed="800" data-start="400" data-easing="easeOutExpo">
+                <div class="grey-title"><h2>GMR ASSOCIATES</h2></div>
+              </div>
+              <div class="tp-caption lfr tp-resizeme"
+                   data-x="center" data-y="center" data-voffset="50" data-speed="800" data-start="700" data-easing="easeOutExpo">
+                <div class="white-title"><h2>BENEFITS FROM EXPERIENCE</h2></div>
+              </div>
+            </li>
+
+            <!-- Slide 2 -->
+            <li data-transition="slidedown" data-slotamount="1" data-masterspeed="1000" data-title="Welfare Trust">
+              <img src="https://placehold.co/1920x550/d0d0d0/909090?text=Road+Background" alt="" data-bgposition="center top" data-bgfit="cover" data-bgrepeat="no-repeat">
+              <div class="tp-caption lfb tp-resizeme"
+                   data-x="left" data-hoffset="75" data-y="center" data-speed="900" data-start="400" data-easing="easeOutExpo">
+                <img src="https://placehold.co/300x300/00000000/ffffff?text=Cartoon+Man" alt=""/>
+              </div>
+              <div class="tp-caption lft tp-resizeme"
+                   data-x="center" data-y="center" data-voffset="-50" data-speed="900" data-start="450" data-easing="easeOutExpo">
+                <div class="grey-title"><h2>GMR WELFARE TRUST</h2></div>
+              </div>
+              <div class="tp-caption lfb tp-resizeme"
+                   data-x="center" data-y="center" data-voffset="20" data-speed="900" data-start="650" data-easing="easeOutExpo">
+                <div class="white-title"><h2 style="font-size:32px;">REDUCING YOUR BURDEN</h2></div>
+              </div>
+              <div class="tp-caption lfb tp-resizeme"
+                   data-x="center" data-y="center" data-voffset="80" data-speed="900" data-start="850" data-easing="easeOutExpo">
+                <div class="white-title"><h2 style="font-size:32px;">WINNING YOU BIDS</h2></div>
+              </div>
+
+              <!-- Right badges -->
+              <div class="tp-caption lfb tp-resizeme"
+                   data-x="right" data-hoffset="-75" data-y="center" data-voffset="-100" data-speed="900" data-start="600">
+                <div class="white-title" style="background:#666; color:#fff; padding:10px;"><div style="font-size:16px;">Retirement Accounts</div></div>
+              </div>
+              <div class="tp-caption lfb tp-resizeme"
+                   data-x="right" data-hoffset="-75" data-y="center" data-voffset="-30" data-speed="900" data-start="700">
+                <div class="white-title" style="background:#666; color:#fff; padding:10px;"><div style="font-size:16px;">Insurance & Training</div></div>
+              </div>
+              <div class="tp-caption lfb tp-resizeme"
+                   data-x="right" data-hoffset="-75" data-y="center" data-voffset="40" data-speed="900" data-start="800">
+                <div class="white-title" style="background:#666; color:#fff; padding:10px;"><div style="font-size:16px;">Supplemental Unemployment</div></div>
+              </div>
+              <div class="tp-caption lfb tp-resizeme"
+                   data-x="right" data-hoffset="-75" data-y="center" data-voffset="110" data-speed="900" data-start="900">
+                <div class="white-title" style="background:#666; color:#fff; padding:10px;"><div style="font-size:16px;">Holiday, Vacation &amp; Sick</div></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="why-us" id="why">
+      <div class="auto-container">
+        <div class="row clearfix">
+          <div class="col-md-5 col-sm-12 text-content">
+            <div class="title-box">
+              <h3>Why should you choose us?</h3>
+              <h4 class="theme-color">Take a look at the GMR Advantage</h4>
+            </div>
+            <div class="text">
+              <p>GMR promotes and provides the highest caliber benefit services, human resource support, tax-advantaged programs, third-party administration, and ongoing consulting. Our primary focus is to enhance our clients' profitability by offering services that no one else can.</p>
+            </div>
+          </div>
+
+          <div class="col-md-7 col-sm-12">
+            <div class="row clearfix">
+              <div class="col-sm-6 wow fadeInUp box" data-wow-delay="0ms" data-wow-duration="1000ms">
+                <a href="#services" class="tab-link">
+                  <div class="icon"><i class="fa fa-search"></i></div>
+                  <h4>Comprehensive<br>Service Provider</h4>
+                  <p>&nbsp;</p>
+                  <span class="arrow fa fa-angle-right"></span>
+                </a>
+              </div>
+              <div class="col-sm-6 wow fadeInUp box" data-wow-delay="0ms" data-wow-duration="1000ms">
+                <a href="#contact" class="tab-link">
+                  <div class="icon"><i class="fa fa-users"></i></div>
+                  <h4>In-House<br>Customer Service</h4>
+                  <p>&nbsp;</p>
+                  <span class="arrow fa fa-angle-right"></span>
+                </a>
+              </div>
+            </div>
+            <div class="row clearfix">
+              <div class="col-sm-6 wow fadeInUp box" data-wow-delay="0ms" data-wow-duration="1000ms">
+                <a href="#services" class="tab-link">
+                  <div class="icon"><i class="fa fa-university"></i></div>
+                  <h4>Regulatory<br>Support</h4>
+                  <p>&nbsp;</p>
+                  <span class="arrow fa fa-angle-right"></span>
+                </a>
+              </div>
+              <div class="col-sm-6 wow fadeInUp box" data-wow-delay="0ms" data-wow-duration="1000ms">
+                <a href="#services" class="tab-link">
+                  <div class="icon"><i class="fa fa-mobile fa-lg"></i></div>
+                  <h4>Innovative<br>Technology</h4>
+                  <p>&nbsp;</p>
+                  <span class="arrow fa fa-angle-right"></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div><!-- /row -->
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="featured-services column-view" id="services">
+      <div class="auto-container">
+        <div class="row clearfix">
+          <article class="col-md-4 col-sm-6 column-box wow fadeInRight" data-wow-duration="1000ms">
+            <div class="inner-box">
+              <figure class="image">
+                <a href="#"><img src="https://placehold.co/370x200/cccccc/ffffff?text=Service+1" alt=""></a>
+              </figure>
+              <div class="post-content clearfix">
+                <h3 class="skew-lines">GMR WELFARE TRUST</h3>
+                <div class="text-center"><a href="#" class="theme-btn btn-style-one"><span class="fa fa-angle-right"></span> READ MORE</a></div>
+              </div>
+              <div class="overlay-box">
+                <a href="#">
+                  <h3 class="skew-lines">GMR WELFARE TRUST</h3>
+                  <div class="text">
+                    <ul>
+                      <li>HEALTH &amp; WELFARE TRUST</li>
+                      <li>PUBLIC WORK SPECIALIST</li>
+                      <li>SUPPLEMENTAL UNEMPLOYMENT</li>
+                      <li>ANNUALIZATION SUPPORT</li>
+                    </ul>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-md-4 col-sm-6 column-box wow fadeInRight" data-wow-duration="1000ms">
+            <div class="inner-box">
+              <figure class="image">
+                <a href="#"><img src="https://placehold.co/370x200/cccccc/ffffff?text=Service+2" alt=""></a>
+              </figure>
+              <div class="post-content clearfix">
+                <h3 class="skew-lines">INSURED &amp; SELF-FUNDED BENEFITS</h3>
+                <div class="text-center"><a href="#" class="theme-btn btn-style-one"><span class="fa fa-angle-right"></span> READ MORE</a></div>
+              </div>
+              <div class="overlay-box">
+                <a href="#">
+                  <h3 class="skew-lines">INSURED &amp; SELF-FUNDED</h3>
+                  <div class="text">
+                    <ul>
+                      <li>MEDICAL INSURANCE</li>
+                      <li>DENTAL INSURANCE</li>
+                      <li>VISION INSURANCE</li>
+                      <li>LIFE INSURANCE</li>
+                    </ul>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-md-4 col-sm-6 column-box wow fadeInRight" data-wow-duration="1000ms">
+            <div class="inner-box">
+              <figure class="image">
+                <a href="#"><img src="https://placehold.co/370x200/cccccc/ffffff?text=Service+3" alt=""></a>
+              </figure>
+              <div class="post-content clearfix">
+                <h3 class="skew-lines">ADMINISTERED BENEFITS</h3>
+                <div class="text-center"><a href="#" class="theme-btn btn-style-one"><span class="fa fa-angle-right"></span> READ MORE</a></div>
+              </div>
+              <div class="overlay-box">
+                <a href="#">
+                  <h3 class="skew-lines">ADMINISTERED BENEFITS</h3>
+                  <div class="text">
+                    <ul>
+                      <li>SECTION 125/FSA PLANS</li>
+                      <li>HEALTH REIMBURSEMENT ACCOUNTS</li>
+                      <li>COBRA ADMINISTRATION</li>
+                    </ul>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="row clearfix">
+          <article class="col-md-4 col-sm-6 column-box wow fadeInRight" data-wow-duration="1000ms">
+            <div class="inner-box">
+              <figure class="image">
+                <a href="#"><img src="https://placehold.co/370x200/cccccc/ffffff?text=Service+4" alt=""></a>
+              </figure>
+              <div class="post-content clearfix">
+                <h3 class="skew-lines">HR SERVICES</h3>
+                <div class="text-center"><a href="#" class="theme-btn btn-style-one"><span class="fa fa-angle-right"></span> READ MORE</a></div>
+              </div>
+              <div class="overlay-box">
+                <a href="#">
+                  <h3 class="skew-lines">HR SERVICES</h3>
+                  <div class="text">
+                    <ul>
+                      <li>EMPLOYEE MANUALS</li>
+                      <li>EMPLOYEE ASSISTANCE PROGRAMS</li>
+                      <li>EMPLOYEE POLICIES</li>
+                    </ul>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-md-4 col-sm-6 column-box wow fadeInRight" data-wow-duration="1000ms">
+            <div class="inner-box">
+              <figure class="image">
+                <a href="#"><img src="https://placehold.co/370x200/cccccc/ffffff?text=Service+5" alt=""></a>
+              </figure>
+              <div class="post-content clearfix">
+                <h3 class="skew-lines">RETIREMENT PLANS</h3>
+                <div class="text-center"><a href="#" class="theme-btn btn-style-one"><span class="fa fa-angle-right"></span> READ MORE</a></div>
+              </div>
+              <div class="overlay-box">
+                <a href="#">
+                  <h3 class="skew-lines">RETIREMENT PLANS</h3>
+                  <div class="text">
+                    <ul>
+                      <li>RECORDKEEPING</li>
+                      <li>CUSTODY &amp; PLAN ADMINISTRATION</li>
+                      <li>FIDUCIARY SERVICES</li>
+                    </ul>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-md-4 col-sm-6 column-box wow fadeInRight" data-wow-duration="1000ms">
+            <div class="inner-box">
+              <figure class="image">
+                <a href="#"><img src="https://placehold.co/370x200/cccccc/ffffff?text=Advantage" alt=""></a>
+              </figure>
+              <div class="overlay-box overlay-box2">
+                <h3 class="skew-lines">GMR ADVANTAGE</h3>
+                <div class="text">
+                  <ul>
+                    <li>BENEFIT PROGRAM ANALYSIS</li>
+                    <li>EMPLOYER/EMPLOYEE WEB ACCESS</li>
+                    <li>EMPLOYEE ENROLLMENT SUPPORT</li>
+                    <li>EMPLOYEE INFORMATION MEETINGS</li>
+                    <li>CUSTOMIZED PLAN DESIGN</li>
+                    <li>DEDICATED ACCOUNT MANAGERS</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact strip -->
+    <section class="contact-options">
+      <div class="clearfix">
+        <ul class="info-box clearfix wow bounceInRight">
+          <li><a href="#contact"><span class="fa fa-calendar"></span> Make an appointment</a></li>
+          <li><a href="#contact"><span class="fa fa-phone"></span> Contact Us</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer" id="contact">
+      <div class="footer-upper">
+        <div class="auto-container">
+          <div class="row clearfix">
+            <div class="col-md-3 col-sm-12">
+              <div class="footer-widget contact-widget">
+                <h3>Contact Us</h3>
+                <div class="text"><img src="https://placehold.co/200x50/ffffff/1a3c6b?text=GMR" alt=""></div>
+                <ul class="info list-unstyled">
+                  <li><strong>Email</strong> <a href="mailto:info@gmr-usa.com">info@gmr-usa.com</a></li>
+                  <li><strong>Phone</strong> <a href="tel:5854291330">585.429.1330</a></li>
+                  <li><strong>Fax</strong> <a href="#">585.426.6981</a></li>
+                  <li><strong>Website</strong> <a href="#">gmr-usa.com</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-3 col-sm-12">
+              <div class="footer-widget services-widget">
+                <h3>Our Services</h3>
+                <ul class="links list-unstyled">
+                  <li><a href="#services"><i class="fa fa-check-circle"></i> Insured Benefits</a></li>
+                  <li><a href="#services"><i class="fa fa-check-circle"></i> Self-Funded Benefits</a></li>
+                  <li><a href="#services"><i class="fa fa-check-circle"></i> Administered Benefits</a></li>
+                  <li><a href="#services"><i class="fa fa-check-circle"></i> HR Services</a></li>
+                  <li><a href="#services"><i class="fa fa-check-circle"></i> Retirement Plans</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-3 col-sm-12">
+              <div class="footer-widget support-widget">
+                <h3>Our Support</h3>
+                <ul class="links list-unstyled">
+                  <li><a href="#"><i class="fa fa-check-circle"></i> About Us</a></li>
+                  <li><a href="#"><i class="fa fa-check-circle"></i> Online Forms</a></li>
+                  <li><a href="#"><i class="fa fa-check-circle"></i> Customer testimonials</a></li>
+                  <li><a href="#"><i class="fa fa-check-circle"></i> Benefit Requests</a></li>
+                  <li><a href="#contact"><i class="fa fa-check-circle"></i> Contact Us</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-3 col-sm-12">
+              <div class="footer-widget newsletter-widget">
+                <h3>Quick Contact</h3>
+                <form action="#" method="post" class="clearfix">
+                  <p><input type="text" name="name" class="form-control" placeholder="Your Name"></p>
+                  <p><input type="email" name="email" class="form-control" placeholder="Your Email"></p>
+                  <p><textarea name="msg" class="form-control" rows="4" placeholder="Your Message"></textarea></p>
+                  <p><button type="submit" class="btn btn-warning">Complete Form</button></p>
+                </form>
+              </div>
+            </div>
+          </div><!-- /row -->
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="auto-container">
+          <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+              <div class="copyright">&copy; <a style="color:#fff;" href="#"><u>GMR Associates, Inc.</u></a> | All rights reserved 2024</div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+              <div class="social-links">
+                <a href="#" class="fa fa-facebook" title="Facebook"></a>
+                <a href="#" class="fa fa-linkedin" title="LinkedIn"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scroll to top -->
+  <a href="javascript:void(0)" class="scroll-to-top"><i class="fa fa-chevron-up"></i></a>
+
+  <!-- Scripts -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+  <!-- Revolution Slider -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/jquery.themepunch.tools.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/jquery.themepunch.revolution.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.actions.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.carousel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.kenburn.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.layeranimation.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.migration.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.navigation.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.parallax.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.slideanims.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/revolution-slider/5.4.8/js/extensions/revolution.extension.video.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.2.12/jquery.bxslider.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/owl.carousel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.pack.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-scrollToFixed/1.0.8/jquery-scrolltofixed-min.js"></script>
+
+  <script>
+    (function($){
+      "use strict";
+
+      // Preloader
+      function handlePreloader(){
+        var $p = $('.preloader');
+        if($p.length){ $p.delay(400).fadeOut(400); }
+      }
+
+      // Main Slider
+      function initSlider(){
+        var $el = $('.main-slider .tp-banner');
+        if(!$el.length || !$.fn.revolution) return;
+        $el.revolution({
+          delay: 8000,
+          startwidth: 1200,
+          startheight: 550,
+          hideThumbs: 600,
+          navigationType: "none",
+          navigationArrows: "solo",
+          navigationStyle: "preview4",
+          touchenabled: "on",
+          onHoverStop: "off",
+          parallax: "mouse",
+          parallaxBgFreeze: "on",
+          parallaxLevels:[7,4,3,2,5,4,3,2,1,0],
+          keyboardNavigation: "off",
+          navigationHAlign:"center",
+          navigationVAlign:"bottom",
+          navigationHOffset:0,
+          navigationVOffset:20,
+          fullWidth:"on",
+          spinner:"spinner4",
+          stopLoop:"off",
+          autoHeight:"off",
+          forceFullWidth:"on",
+          hideThumbsOnMobile:"on",
+          hideArrowsOnMobile:"on",
+          startWithSlide:0
+        });
+      }
+
+      // WOW
+      function initWow(){
+        if(typeof WOW !== 'undefined'){
+          new WOW({ mobile:true, live:true }).init();
+        }
+      }
+
+      // Sticky header
+      function initStickyHeader(){
+        if ($('.main-header').length && $.fn.scrollToFixed) {
+          $('.main-header').scrollToFixed({
+            preFixed: function(){ $(this).addClass('fixed-top-header'); },
+            postFixed:function(){ $(this).removeClass('fixed-top-header'); }
+          });
+        }
+      }
+
+      // Scroll to top
+      function initScrollTop(){
+        var $btn = $('.scroll-to-top');
+        $(window).on('scroll', function(){
+          if ($(this).scrollTop() > 200) $btn.fadeIn(); else $btn.fadeOut();
+        });
+        $btn.on('click', function(){
+          $('html, body').animate({ scrollTop: 0 }, 700);
+        });
+      }
+
+      // Simple “old browser” notice (kept your jReject idea but simplified)
+      function oldBrowserNotice(){
+        // Very light-touch example; avoids $.layout/$.browser dependency issues.
+        var isIE = /*@cc_on!@*/false || !!document.documentMode;
+        if(isIE){
+          console.warn('Your browser may be out of date. For best results, use a modern browser.');
+        }
+      }
+
+      // Init
+      $(function(){
+        initSlider();
+        initWow();
+        initStickyHeader();
+        initScrollTop();
+        oldBrowserNotice();
+      });
+
+      $(window).on('load', handlePreloader);
+    })(jQuery);
+  </script>
+</body>
+</html>

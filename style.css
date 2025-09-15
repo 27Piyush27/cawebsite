@@ -1,0 +1,228 @@
+/* =================================================================
+   1. VARIABLES & GLOBAL STYLES
+================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+
+:root {
+  --primary-hue: 221;
+  --primary-saturation: 83%;
+  --primary-lightness: 48%;
+  --primary-color: hsl(var(--primary-hue), var(--primary-saturation), var(--primary-lightness));
+  --primary-color-light: hsl(var(--primary-hue), var(--primary-saturation), 65%);
+  --primary-color-dark: hsl(var(--primary-hue), var(--primary-saturation), 40%);
+  
+  --bg-light: #f9fafb;
+  --bg-dark: #111827;
+  --card-light: #ffffff;
+  --card-dark: #1f2937;
+  --text-light: #1f2937;
+  --text-dark: #f9fafb;
+  --muted-light: #6b7280;
+  --muted-dark: #9ca3af;
+  --border-light: #e5e7eb;
+  --border-dark: #374151;
+
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius: 0.75rem;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.7;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background-color var(--transition), color var(--transition);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-light);
+}
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4, body.dark-mode h5 {
+  color: var(--text-dark);
+}
+.text-muted { color: var(--muted-light) !important; }
+body.dark-mode .text-muted { color: var(--muted-dark) !important; }
+.text-dark { color: var(--text-light) !important; }
+body.dark-mode .text-dark { color: var(--text-dark) !important; }
+
+
+/* =================================================================
+   2. REUSABLE COMPONENTS (Buttons, Cards, Modals)
+================================================================= */
+.btn { border-radius: 0.5rem; font-weight: 500; transition: var(--transition); padding: 0.6rem 1.2rem; }
+.btn-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
+.btn-primary:hover { background-color: var(--primary-color-dark); border-color: var(--primary-color-dark); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-outline-primary { border-color: var(--primary-color); color: var(--primary-color); }
+.btn-outline-primary:hover { background-color: var(--primary-color); border-color: var(--primary-color); color: white; }
+.btn-outline-secondary { border-color: var(--border-light); color: var(--muted-light); }
+body.dark-mode .btn-outline-secondary { border-color: var(--border-dark); color: var(--muted-dark); }
+
+.card {
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius);
+  background-color: var(--card-light);
+  transition: var(--transition);
+}
+body.dark-mode .card { border-color: var(--border-dark); background-color: var(--card-dark); }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.modal { display: none; background: rgba(17, 24, 39, 0.6); }
+.modal.is-visible { display: block; }
+.modal-content { 
+  border-radius: var(--radius); 
+  background-color: hsla(0, 0%, 100%, 0.7);
+  border: none; 
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+body.dark-mode .modal-content { background-color: hsla(222, 47%, 11%, 0.7); }
+.modal-header { border-bottom: 1px solid var(--border-light); }
+body.dark-mode .modal-header { border-color: var(--border-dark); }
+
+.form-control, .form-select {
+    background-color: var(--bg-light);
+    border-color: var(--border-light);
+    color: var(--text-light);
+}
+body.dark-mode .form-control, body.dark-mode .form-select {
+    background-color: var(--card-dark);
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+}
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem hsla(var(--primary-hue), var(--primary-saturation), var(--primary-lightness), 0.25);
+    border-color: var(--primary-color-light);
+}
+
+
+/* =================================================================
+   3. LAYOUT & NAVIGATION
+================================================================= */
+.top-bar { background: var(--bg-light); border-bottom: 1px solid var(--border-light); padding: 0.5rem 0; font-size: 0.875rem; }
+.top-bar a { color: var(--muted-light); }
+body.dark-mode .top-bar { background: var(--bg-dark); border-color: var(--border-dark); }
+body.dark-mode .top-bar a { color: var(--muted-dark); }
+
+
+.navbar { 
+  background: hsla(0, 0%, 100%, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm); 
+  border-bottom: 1px solid var(--border-light);
+}
+body.dark-mode .navbar { 
+  background: hsla(222, 47%, 11%, 0.7);
+  border-color: var(--border-dark);
+}
+.navbar-brand img { max-height: 45px; }
+.nav-link { color: var(--text-light) !important; }
+body.dark-mode .nav-link { color: var(--text-dark) !important; }
+.navbar-nav .nav-link { font-weight: 500; padding: 0.5rem 1rem; border-radius: 0.5rem; transition: var(--transition); }
+.navbar-nav .nav-link.active, .navbar-nav .nav-link:hover { color: var(--primary-color) !important; background-color: hsl(var(--primary-hue), var(--primary-saturation), 95%); }
+body.dark-mode .navbar-nav .nav-link.active, body.dark-mode .navbar-nav .nav-link:hover { background-color: hsla(var(--primary-hue), var(--primary-saturation), 20%, 0.5); }
+.section-padding { padding: 80px 0; }
+
+/* =================================================================
+   4. PAGE-SPECIFIC & ANIMATIONS
+================================================================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+.hero-section {
+  background: linear-gradient(135deg, hsl(var(--primary-hue), 70%, 55%), hsl(var(--primary-hue), 90%, 45%));
+  color: white;
+  padding: 100px 0;
+}
+.hero-section .lead { color: hsla(0, 0%, 100%, 0.85); }
+
+.stats-section { padding: 60px 0; background: var(--card-light); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+body.dark-mode .stats-section { background: var(--card-dark); border-color: var(--border-dark); }
+.stat-item h3 { color: var(--primary-color); }
+
+.cta-section { background: linear-gradient(135deg, hsl(var(--primary-hue), 70%, 55%), hsl(var(--primary-hue), 90%, 45%)); border-radius: var(--radius); color: white; }
+
+.team-card { text-align: center; }
+.team-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 4px solid var(--card-light); box-shadow: var(--shadow-md); }
+body.dark-mode .team-photo { border-color: var(--card-dark); }
+.map-iframe { border-radius: var(--radius); border: 0; filter: grayscale(0.6) contrast(1.2) opacity(0.8); transition: var(--transition);}
+.map-iframe:hover { filter: none; }
+
+/* =================================================================
+   5. DASHBOARD & CHAT
+================================================================= */
+.status-badge { padding: 0.25em 0.6em; font-size: .75em; font-weight: 700; border-radius: 999px; }
+.status-new { color: hsl(212, 92%, 45%); background-color: hsl(212, 92%, 95%); }
+body.dark-mode .status-new { color: hsl(212, 92%, 80%); background-color: hsl(212, 92%, 20%); }
+.status-inprogress { color: hsl(36, 92%, 45%); background-color: hsl(36, 92%, 95%); }
+body.dark-mode .status-inprogress { color: hsl(36, 92%, 80%); background-color: hsl(36, 92%, 20%); }
+.status-done { color: hsl(145, 63%, 42%); background-color: hsl(145, 63%, 95%); }
+body.dark-mode .status-done { color: hsl(145, 63%, 80%); background-color: hsl(145, 63%, 20%); }
+
+.summary-output { white-space: pre-wrap; font-family: monospace; background: var(--bg-light); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border-light); }
+body.dark-mode .summary-output { background: var(--bg-dark); border-color: var(--border-dark); }
+
+.chat-widget{position:fixed;right:1.5rem;bottom:1.5rem;z-index:1050}
+.chat-button { width: 60px; height: 60px; border-radius: 50%; background: var(--primary-color); border: none; color: white; cursor: pointer; box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+.chat-button:hover { background: var(--primary-color-dark); transform: scale(1.1) rotate(10deg); }
+.chat-window { width: 370px; max-height: 550px; border-radius: var(--radius); box-shadow: var(--shadow-lg); border: 1px solid var(--border-light); background: var(--card-light); position: absolute; bottom: 80px; right: 0; display: flex; flex-direction: column;}
+body.dark-mode .chat-window { border-color: var(--border-dark); background: var(--card-dark); }
+.chat-top { background: var(--primary-color); color: white; padding: 0.75rem 1rem; border-top-left-radius: var(--radius); border-top-right-radius: var(--radius); display: flex; justify-content: space-between; align-items: center; }
+.chat-body { padding: 1rem; overflow-y: auto; background: var(--bg-light); flex-grow: 1; }
+body.dark-mode .chat-body { background: var(--bg-dark); }
+.chat-form { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--border-light); }
+body.dark-mode .chat-form { border-color: var(--border-dark); }
+.msg { display:flex; margin-bottom: 0.75rem; }
+.msg.user { justify-content: flex-end; }
+.msg.bot { justify-content: flex-start; }
+.msg .bubble { padding: 0.75rem 1.25rem; border-radius: 1.25rem; line-height: 1.5; max-width: 85%; }
+.msg.bot .bubble { background: var(--card-light); border: 1px solid var(--border-light); border-bottom-left-radius: 0.25rem; }
+body.dark-mode .msg.bot .bubble { background: var(--card-dark); border-color: var(--border-dark); }
+.msg.user .bubble { background: var(--primary-color); color: white; border-bottom-right-radius: 0.25rem; }
+
+/* =================================================================
+   6. FOOTER
+================================================================= */
+.footer { background: var(--card-light); color: var(--muted-light); font-size: 0.95rem; border-top: 1px solid var(--border-light); }
+body.dark-mode .footer { background: var(--bg-dark); color: var(--muted-dark); border-color: var(--border-dark); }
+.footer h5 { color: var(--text-light); }
+body.dark-mode .footer h5 { color: var(--text-dark); }
+.footer a { color: var(--muted-light); text-decoration: none; transition: var(--transition); }
+body.dark-mode .footer a { color: var(--muted-dark); }
+.footer a:hover { color: var(--primary-color); }
+.footer .footer-logo { max-height: 50px; background: white; padding: 5px; border-radius: 8px; }
+.footer-bottom { border-top: 1px solid var(--border-light); color: var(--muted-light); padding-top: 1.5rem; }
+body.dark-mode .footer-bottom { border-color: var(--border-dark); color: var(--muted-dark); }
+
+/* =================================================================
+   7. RESPONSIVE DESIGN
+================================================================= */
+@media (max-width: 991.98px) {
+    .header-actions { display: none !important; }
+}
+@media (max-width: 768px) {
+    .chat-window { width: 90vw; right: -1.5rem; }
+}
+
